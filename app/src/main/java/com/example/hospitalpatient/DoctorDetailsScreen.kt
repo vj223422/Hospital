@@ -40,6 +40,7 @@ fun DoctorDetailsScreen(doctor: Doctor, onBack: () -> Unit) {
         contentAlignment = Alignment.TopCenter
     ) {
         val compact = maxWidth < 360.dp
+        val profileAvatarSize = if (maxWidth < 400.dp) 112.dp else 136.dp
         val pageInset = when {
             maxWidth < 360.dp -> 16.dp
             maxWidth < 400.dp -> 20.dp
@@ -96,7 +97,7 @@ fun DoctorDetailsScreen(doctor: Doctor, onBack: () -> Unit) {
                             Modifier.fillMaxWidth().padding(18.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            DetailDoctorAvatar(doctor.name, if (maxWidth < 400.dp) 112.dp else 136.dp)
+                            DetailDoctorAvatar(doctor.name, profileAvatarSize)
                             Spacer(Modifier.width(18.dp))
                             DoctorIdentity(doctor, compact, centered = false, modifier = Modifier.weight(1f))
                         }
@@ -169,4 +170,4 @@ private fun DetailDoctorAvatar(name: String, size: androidx.compose.ui.unit.Dp) 
         Text(initials, color = DetailTeal, fontSize = (size.value * 0.24f).sp, fontWeight = FontWeight.Bold)
     }
 }
-\n
+
