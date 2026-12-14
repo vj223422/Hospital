@@ -47,7 +47,7 @@ fun DoctorDetailsScreen(doctor: Doctor, onBack: () -> Unit) {
             maxWidth < 600.dp -> 24.dp
             else -> 28.dp
         }
-        Column(Modifier.fillMaxSize().widthIn(max = 560.dp)) {
+        Column(Modifier.widthIn(max = 560.dp).fillMaxSize()) {
             Row(
                 Modifier.fillMaxWidth().padding(start = pageInset, end = pageInset, top = 8.dp, bottom = 18.dp),
                 verticalAlignment = Alignment.CenterVertically
