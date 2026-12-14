@@ -16,8 +16,23 @@ android {
         versionName = "1.1"
     }
 
+    val persistentDebugKeystore = file("signing/hospital-patient.jks")
+    if (persistentDebugKeystore.exists()) {
+        signingConfigs {
+            create("persistentDebug") {
+                storeFile = persistentDebugKeystore
+                storePassword = System.getenv("HOSPITAL_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("HOSPITAL_KEY_ALIAS")
+                keyPassword = System.getenv("HOSPITAL_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         debug {
+            if (persistentDebugKeystore.exists()) {
+                signingConfig = signingConfigs.getByName("persistentDebug")
+            }
             manifestPlaceholders["usesCleartextTraffic"] = "true"
         }
         release {
