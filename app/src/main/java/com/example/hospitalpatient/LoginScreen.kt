@@ -262,7 +262,7 @@ fun LoginScreen(
 @Composable
 private fun BenefitItem(icon: Int, first: String, second: String, textColor: Color) {
     Column(
-        modifier = Modifier.widthIn(min = 76.dp).weight(1f),
+        modifier = Modifier.width(92.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
