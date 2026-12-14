@@ -99,30 +99,30 @@ fun LoginScreen(
                 Image(
                     painter = painterResource(R.drawable.ic_hospital_cross),
                     contentDescription = "Your Hospital medical cross logo",
-                    modifier = Modifier.size(64.dp).shadow(8.dp, CircleShape).clip(CircleShape)
+                    modifier = Modifier.size(52.dp).shadow(8.dp, CircleShape).clip(CircleShape)
                         .background(Color.White)
                 )
-                Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                Column(Modifier.weight(1f).padding(start = 10.dp)) {
                     Text(
-                        "Your Hospital", color = primaryText, fontSize = 25.sp,
+                        "Your Hospital", color = primaryText, fontSize = 22.sp,
                         fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif,
                         maxLines = 1
                     )
                     Text(
-                        "Patient Care", color = secondaryText, fontSize = 16.sp,
+                        "Patient Care", color = secondaryText, fontSize = 14.sp,
                         fontWeight = FontWeight.Medium, letterSpacing = .3.sp
                     )
                 }
                 Box(
-                    Modifier.size(52.dp).shadow(5.dp, RoundedCornerShape(18.dp))
-                        .clip(RoundedCornerShape(18.dp)).background(cardSurface)
+                    Modifier.size(44.dp).shadow(5.dp, RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(16.dp)).background(cardSurface)
                         .clickable(onClick = onToggleTheme)
                         .semantics { contentDescription = if (dark) "Switch to light theme" else "Switch to dark theme" },
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
                         painter = painterResource(if (dark) R.drawable.ic_sun else R.drawable.ic_moon),
-                        contentDescription = null, modifier = Modifier.size(25.dp)
+                        contentDescription = null, modifier = Modifier.size(21.dp)
                     )
                 }
             }
@@ -137,13 +137,13 @@ fun LoginScreen(
 
             Text(
                 text = "Your care,",
-                color = primaryText, fontSize = 38.sp, lineHeight = 43.sp,
+                color = primaryText, fontSize = 32.sp, lineHeight = 37.sp,
                 fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center,
                 fontFamily = FontFamily.SansSerif
             )
             Row(horizontalArrangement = Arrangement.Center) {
-                Text("all in ", color = HospitalTeal, fontSize = 38.sp, lineHeight = 43.sp, fontWeight = FontWeight.ExtraBold)
-                Text("one place", color = primaryText, fontSize = 38.sp, lineHeight = 43.sp, fontWeight = FontWeight.ExtraBold)
+                Text("all in ", color = HospitalTeal, fontSize = 32.sp, lineHeight = 37.sp, fontWeight = FontWeight.ExtraBold)
+                Text("one place", color = primaryText, fontSize = 32.sp, lineHeight = 37.sp, fontWeight = FontWeight.ExtraBold)
             }
             Spacer(Modifier.height(12.dp))
             Text(
@@ -176,16 +176,16 @@ fun LoginScreen(
                                     listOf(if (focused) HospitalTeal else Color(0xFFB9E3DE), if (focused) Color(0xFF007F78) else Color(0xFFD8EFEC))
                                 ),
                                 shape = RoundedCornerShape(20.dp)
-                            ).padding(horizontal = 16.dp),
+                            ) .padding(horizontal = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (!otpRequested) {
                             Image(painterResource(R.drawable.ic_phone), contentDescription = "Phone", Modifier.size(22.dp))
-                            Spacer(Modifier.width(12.dp))
+                            Spacer(Modifier.width(8.dp))
                             Text("+91", color = primaryText, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                            Spacer(Modifier.width(14.dp))
+                            Spacer(Modifier.width(10.dp))
                             Box(Modifier.width(1.dp).height(32.dp).background(Color(0xFFAAB8C3)))
-                            Spacer(Modifier.width(14.dp))
+                            Spacer(Modifier.width(10.dp))
                         }
                         BasicTextField(
                             value = if (otpRequested) otp else mobile,
@@ -200,7 +200,7 @@ fun LoginScreen(
                             decorationBox = { inner ->
                                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterStart) {
                                     if ((if (otpRequested) otp else mobile).isEmpty()) {
-                                        Text(if (otpRequested) "Enter 6-digit OTP" else "Enter mobile number", color = secondaryText, fontSize = 15.sp)
+                                        Text(if (otpRequested) "Enter 6-digit OTP" else "Enter mobile number", color = secondaryText, fontSize = 14.sp, maxLines = 1, softWrap = false)
                                     }
                                     inner()
                                 }
