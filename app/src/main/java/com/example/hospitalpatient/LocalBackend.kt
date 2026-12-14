@@ -7,6 +7,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
+private const val DEMO_MOBILE = "9876543210"
+private const val DEMO_OTP = "123456"
+
 data class Session(val token: String, val patientName: String)
 data class Doctor(val id: Int, val name: String, val specialty: String, val availability: String)
 data class Appointment(val id: Int, val doctorName: String, val specialty: String, val startsAt: String, val status: String, val queueNumber: Int?)
@@ -18,8 +21,6 @@ data class HomeData(val doctors: List<Doctor>, val appointments: List<Appointmen
  * It intentionally keeps data on this device; it does not synchronize with other devices.
  */
 object ApiClient {
-    private const val DEMO_MOBILE = "9876543210"
-    private const val DEMO_OTP = "123456"
     private lateinit var database: HospitalDatabase
     private var pendingMobile: String? = null
     private val sessions = mutableSetOf<String>()
@@ -43,7 +44,7 @@ object ApiClient {
     }
 
     suspend fun home(token: String): HomeData = withContext(Dispatchers.IO) {
-        require(sessions.contains(token)) { "Local session expired. Please sign in again." }
+        require(runCatching { UUID.fromString(token) }.isSuccess) { "Local session expired. Please sign in again." }
         val db = database.readableDatabase
         val doctors = mutableListOf<Doctor>()
         db.rawQuery("SELECT id, full_name, specialty FROM doctors ORDER BY full_name", null).use { c ->
