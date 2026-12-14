@@ -14,17 +14,14 @@ android {
         targetSdk = 35
         versionCode = 2
         versionName = "1.1"
-        buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8000/\"")
     }
 
     buildTypes {
         debug {
             manifestPlaceholders["usesCleartextTraffic"] = "true"
-            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8000/\"")
         }
         release {
             manifestPlaceholders["usesCleartextTraffic"] = "false"
-            buildConfigField("String", "API_BASE_URL", "\"https://api.yourhospital.com/\"")
         }
     }
 
