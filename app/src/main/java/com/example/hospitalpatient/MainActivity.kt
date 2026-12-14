@@ -215,7 +215,7 @@ private fun HomeScreen(
 
         LazyColumn(
             state = doctorListState,
-            modifier = Modifier.fillMaxSize().widthIn(max = 560.dp),
+            modifier = Modifier.widthIn(max = 560.dp).fillMaxSize(),
             contentPadding = PaddingValues(horizontal = pageInset, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
