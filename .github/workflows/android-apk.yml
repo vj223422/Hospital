@@ -27,32 +27,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Configure persistent APK signing
-        env:
-          HOSPITAL_KEYSTORE_BASE64: ${{ secrets.HOSPITAL_KEYSTORE_BASE64 }}
-          HOSPITAL_KEYSTORE_PASSWORD: ${{ secrets.HOSPITAL_KEYSTORE_PASSWORD }}
-          HOSPITAL_KEY_ALIAS: ${{ secrets.HOSPITAL_KEY_ALIAS }}
-          HOSPITAL_KEY_PASSWORD: ${{ secrets.HOSPITAL_KEY_PASSWORD }}
+      - name: Verify persistent debug signing key
         run: |
-          set -euo pipefail
-          for secret_name in HOSPITAL_KEYSTORE_BASE64 HOSPITAL_KEYSTORE_PASSWORD HOSPITAL_KEY_ALIAS HOSPITAL_KEY_PASSWORD; do
-            if [ -z "${!secret_name}" ]; then
-              echo "::error::Missing required repository secret: ${secret_name}"
-              echo "Configure all four HOSPITAL signing secrets before building an updateable APK."
-              exit 1
-            fi
-          done
-          mkdir -p app/signing
-          printf '%s' "$HOSPITAL_KEYSTORE_BASE64" | base64 --decode > app/signing/hospital-patient.jks
-          test -s app/signing/hospital-patient.jks
-          keytool -list -keystore app/signing/hospital-patient.jks -storepass "$HOSPITAL_KEYSTORE_PASSWORD" -alias "$HOSPITAL_KEY_ALIAS" >/dev/null
-          echo "Persistent APK signing key verified."
+          test -s app/signing/debug.keystore
+          keytool -list -keystore app/signing/debug.keystore -storepass android -alias androiddebugkey >/dev/null
+          echo "Expense Tracker-compatible persistent debug key verified."
 
       - name: Build debug APK
-        env:
-          HOSPITAL_KEYSTORE_PASSWORD: ${{ secrets.HOSPITAL_KEYSTORE_PASSWORD }}
-          HOSPITAL_KEY_ALIAS: ${{ secrets.HOSPITAL_KEY_ALIAS }}
-          HOSPITAL_KEY_PASSWORD: ${{ secrets.HOSPITAL_KEY_PASSWORD }}
         run: gradle assembleDebug
 
       - name: Upload APK
