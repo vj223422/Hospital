@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
                     var doctors by remember { mutableStateOf(emptyList<Doctor>()) }
                     var appointments by remember { mutableStateOf(emptyList<Appointment>()) }
                     var records by remember { mutableStateOf(emptyList<MedicalRecord>()) }
+                    var darkMode by remember { mutableStateOf(preferences.getBoolean("dark_mode", false)) }
 
                     fun loadHome(auth: String) {
                         lifecycleScope.launch {
@@ -106,6 +107,11 @@ class MainActivity : ComponentActivity() {
                                         message = error.message ?: "OTP verification failed."
                                     } finally { busy = false }
                                 }
+                            },
+                            darkMode = darkMode,
+                            onToggleTheme = {
+                                darkMode = !darkMode
+                                preferences.edit().putBoolean("dark_mode", darkMode).apply()
                             }
                         )
                     } else {
@@ -138,71 +144,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun LoginScreen(
-    mobile: String, onMobileChange: (String) -> Unit,
-    otp: String, onOtpChange: (String) -> Unit,
-    otpRequested: Boolean, busy: Boolean, message: String?,
-    onRequestOtp: () -> Unit, onVerifyOtp: () -> Unit
-) {
-    Column(
-        Modifier.fillMaxSize().background(Color.White).padding(horizontal = 28.dp, vertical = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(42.dp).background(PaleTeal, CircleShape), contentAlignment = Alignment.Center) {
-                Text("✚", color = Teal, fontSize = 23.sp, fontWeight = FontWeight.Bold)
-            }
-            Column(Modifier.padding(start = 11.dp)) {
-                Text("YOUR HOSPITAL", color = Ink, fontSize = 15.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                Text("PATIENT CARE", color = Muted, fontSize = 10.sp, letterSpacing = 1.5.sp)
-            }
-        }
-        Spacer(Modifier.weight(1f))
-        Box(Modifier.size(82.dp).background(PaleTeal, CircleShape), contentAlignment = Alignment.Center) {
-            Text("✚", color = Teal, fontSize = 42.sp, fontWeight = FontWeight.Bold)
-        }
-        Spacer(Modifier.height(26.dp))
-        Text("Your care,\nall in one place", color = Ink, fontSize = 30.sp, lineHeight = 37.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(10.dp))
-        Text("Sign in to view your health records and\nmanage your appointments.", color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(32.dp))
-        OutlinedTextField(
-            value = mobile, onValueChange = onMobileChange, modifier = Modifier.fillMaxWidth(),
-            label = { Text("Mobile number") }, placeholder = { Text("10-digit mobile number") },
-            leadingIcon = { Text("+91", color = Ink) }, singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-            shape = RoundedCornerShape(14.dp), enabled = !busy
-        )
-        if (otpRequested) {
-            Spacer(Modifier.height(12.dp))
-            OutlinedTextField(
-                value = otp, onValueChange = onOtpChange, modifier = Modifier.fillMaxWidth(),
-                label = { Text("6-digit OTP") }, singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                shape = RoundedCornerShape(14.dp), enabled = !busy
-            )
-        }
-        Spacer(Modifier.height(18.dp))
-        Button(
-            onClick = if (otpRequested) onVerifyOtp else onRequestOtp,
-            enabled = !busy && if (otpRequested) otp.length == 6 else mobile.length == 10,
-            modifier = Modifier.fillMaxWidth().height(54.dp),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Teal)
-        ) {
-            if (busy) CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-            else Text(if (otpRequested) "Verify OTP" else "Continue with mobile", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-        }
-        if (message != null) {
-            Spacer(Modifier.height(12.dp))
-            Text(message, color = Muted, fontSize = 13.sp, textAlign = TextAlign.Center)
-        }
-        Spacer(Modifier.weight(1f))
-        Text("Your records stay private and secure.", color = Muted, fontSize = 12.sp)
     }
 }
 
