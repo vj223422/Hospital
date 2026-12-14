@@ -523,7 +523,18 @@ private fun DoctorListCard(doctor: Doctor, compact: Boolean, onClick: () -> Unit
                     fontSize = if (compact) 14.sp else 16.sp,
                     lineHeight = 21.sp
                 )
-
+                if (doctor.availability.isNotBlank()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(7.dp).background(HospitalGreen, CircleShape))
+                        Spacer(Modifier.width(7.dp))
+                        Text(
+                            doctor.availability,
+                            color = HospitalGreen,
+                            fontSize = if (compact) 11.sp else 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
             }
             if (!compact) {
                 Spacer(Modifier.width(6.dp))
