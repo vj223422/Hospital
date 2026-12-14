@@ -1,0 +1,13 @@
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+__pycache__/
+*.py[cod]
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+backend/dev-cert.pem
+backend/dev-key.pem
+.venv/
