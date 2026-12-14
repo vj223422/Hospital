@@ -67,6 +67,10 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
+                    LaunchedEffect(token) {
+                        token?.let { loadHome(it) }
+                    }
+
                     if (screen == "login") {
                         LoginScreen(
                             mobile = mobile,
@@ -97,7 +101,6 @@ class MainActivity : ComponentActivity() {
                                         patientName = session.patientName
                                         preferences.edit().putString("access_token", session.token)
                                             .putString("patient_name", session.patientName).apply()
-                                        loadHome(session.token)
                                     } catch (error: Exception) {
                                         message = error.message ?: "OTP verification failed."
                                     } finally { busy = false }
@@ -131,15 +134,6 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 }
-            }
-        }
-        if (savedToken != null) {
-            lifecycleScope.launch {
-                try {
-                    val data = ApiClient.home(savedToken)
-                    // Refresh the Compose state through a small state holder below.
-                    // The initial screen will display a refresh action if offline.
-                } catch (_: Exception) { }
             }
         }
     }
