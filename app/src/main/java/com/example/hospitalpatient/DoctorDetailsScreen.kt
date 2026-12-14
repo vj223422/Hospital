@@ -16,6 +16,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -34,7 +36,8 @@ private val DetailGreen = Color(0xFF079B70)
 fun DoctorDetailsScreen(doctor: Doctor, onBack: () -> Unit) {
     BoxWithConstraints(
         Modifier.fillMaxSize().background(Color(0xFFF7FBFC))
-            .statusBarsPadding().navigationBarsPadding()
+            .statusBarsPadding().navigationBarsPadding(),
+        contentAlignment = Alignment.TopCenter
     ) {
         val compact = maxWidth < 360.dp
         val pageInset = when {
@@ -43,14 +46,15 @@ fun DoctorDetailsScreen(doctor: Doctor, onBack: () -> Unit) {
             maxWidth < 600.dp -> 24.dp
             else -> 28.dp
         }
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().widthIn(max = 560.dp)) {
             Row(
                 Modifier.fillMaxWidth().padding(start = pageInset, end = pageInset, top = 8.dp, bottom = 18.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     Modifier.size(50.dp).clip(RoundedCornerShape(17.dp)).background(DetailAqua)
-                        .clickable(onClick = onBack),
+                        .clickable(onClick = onBack)
+                        .semantics { contentDescription = "Back to doctors" },
                     contentAlignment = Alignment.Center
                 ) {
                     Text("‹", color = DetailTeal, fontSize = 34.sp, fontWeight = FontWeight.Medium)
@@ -156,7 +160,7 @@ private fun DoctorIdentity(
 
 @Composable
 private fun DetailDoctorAvatar(name: String, size: androidx.compose.ui.unit.Dp) {
-    val initials = name.split(" ").take(2).joinToString("") { it.firstOrNull()?.uppercase() ?: "" }
+    val initials = name.split(" ").filterNot { it.equals("Dr.", ignoreCase = true) }.take(2).joinToString("") { it.firstOrNull()?.uppercase() ?: "" }
     Box(
         Modifier.size(size).clip(RoundedCornerShape(21.dp)).background(DetailSoftAqua)
             .border(1.dp, Color(0xFFD8EFEC), RoundedCornerShape(21.dp)),
