@@ -195,7 +195,8 @@ private fun HomeScreen(
 
     BoxWithConstraints(
         Modifier.fillMaxSize().background(HospitalPage)
-            .statusBarsPadding().navigationBarsPadding()
+            .statusBarsPadding().navigationBarsPadding(),
+        contentAlignment = Alignment.TopCenter
     ) {
         val compact = maxWidth < 360.dp
         val pageInset = when {
@@ -214,7 +215,7 @@ private fun HomeScreen(
 
         LazyColumn(
             state = doctorListState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().widthIn(max = 560.dp),
             contentPadding = PaddingValues(horizontal = pageInset, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -419,22 +420,21 @@ private fun HospitalTab(
         "Appointments" -> "▣"
         else -> "▤"
     }
-    Row(
+    Column(
         modifier.heightIn(min = 50.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(if (selected) HospitalTeal else Color.White)
             .then(if (selected) Modifier else Modifier.border(1.dp, Color(0xFFC9D5DB), RoundedCornerShape(16.dp)))
             .clickable(onClick = onClick)
             .padding(horizontal = if (compact) 4.dp else 7.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        Text(icon, color = if (selected) Color.White else HospitalNavy, fontSize = if (compact) 15.sp else 18.sp)
-        Spacer(Modifier.width(5.dp))
+        Text(icon, color = if (selected) Color.White else HospitalNavy, fontSize = if (compact) 14.sp else 17.sp)
         Text(
             label,
             color = if (selected) Color.White else HospitalNavy,
-            fontSize = if (compact) 11.sp else 13.sp,
+            fontSize = if (compact) 10.sp else 12.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             softWrap = false
@@ -552,7 +552,7 @@ private fun DoctorListCard(doctor: Doctor, compact: Boolean, onClick: () -> Unit
 
 @Composable
 private fun DoctorAvatar(name: String, size: androidx.compose.ui.unit.Dp) {
-    val initials = name.split(" ").take(2).joinToString("") { it.firstOrNull()?.uppercase() ?: "" }
+    val initials = name.split(" ").filterNot { it.equals("Dr.", ignoreCase = true) }.take(2).joinToString("") { it.firstOrNull()?.uppercase() ?: "" }
     Box(
         Modifier.size(size).clip(RoundedCornerShape(20.dp)).background(HospitalAquaSoft)
             .border(1.dp, Color(0xFFD8EFEC), RoundedCornerShape(20.dp)),
