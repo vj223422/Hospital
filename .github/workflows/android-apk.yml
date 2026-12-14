@@ -27,7 +27,23 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Configure persistent APK signing
+        env:
+          HOSPITAL_KEYSTORE_BASE64: ${{ secrets.HOSPITAL_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$HOSPITAL_KEYSTORE_BASE64" ]; then
+            mkdir -p app/signing
+            echo "$HOSPITAL_KEYSTORE_BASE64" | base64 --decode > app/signing/hospital-patient.jks
+            echo "Persistent signing key configured."
+          else
+            echo "::warning::Persistent signing secrets are not configured; this APK uses a temporary debug key and cannot reliably update an installed build."
+          fi
+
       - name: Build debug APK
+        env:
+          HOSPITAL_KEYSTORE_PASSWORD: ${{ secrets.HOSPITAL_KEYSTORE_PASSWORD }}
+          HOSPITAL_KEY_ALIAS: ${{ secrets.HOSPITAL_KEY_ALIAS }}
+          HOSPITAL_KEY_PASSWORD: ${{ secrets.HOSPITAL_KEY_PASSWORD }}
         run: gradle assembleDebug
 
       - name: Upload APK
