@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ApiClient.initialize(applicationContext)
         val savedToken = preferences.getString("access_token", null)
         setContent {
             MaterialTheme {
@@ -119,6 +120,7 @@ class MainActivity : ComponentActivity() {
                             message = message,
                             onRefresh = { token?.let(::loadHome) },
                             onLogout = {
+                                ApiClient.logout(token)
                                 preferences.edit().clear().apply()
                                 token = null
                                 patientName = ""
