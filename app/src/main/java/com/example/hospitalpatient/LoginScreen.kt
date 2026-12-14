@@ -5,12 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -20,6 +18,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -56,7 +56,6 @@ fun LoginScreen(
     val secondaryText = if (dark) Color(0xFFB2C2CC) else HospitalSlate
     val fieldSurface = if (dark) Color(0xFF12232F) else Color.White
     val valid = mobile.length == 10 && mobile.all(Char::isDigit)
-    val scroll = rememberScrollState()
 
     Box(Modifier.fillMaxSize().background(background)) {
         androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
@@ -79,12 +78,20 @@ fun LoginScreen(
             drawPath(path, wave)
         }
 
-        Column(
-            modifier = Modifier.fillMaxSize()
-                .verticalScroll(scroll)
-                .padding(horizontal = 24.dp, vertical = 18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            // Fit the complete login composition into the available device height.
+            // The scale is vertical-only so the form keeps its intended full width.
+            val verticalScale = (maxHeight / 850.dp).coerceIn(0.78f, 1f)
+            Column(
+                modifier = Modifier.fillMaxWidth()
+                    .height(maxHeight / verticalScale)
+                    .graphicsLayer {
+                        scaleY = verticalScale
+                        transformOrigin = TransformOrigin(0.5f, 0f)
+                    }
+                    .padding(horizontal = 24.dp, vertical = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             Row(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -254,6 +261,7 @@ fun LoginScreen(
                 Image(painterResource(R.drawable.ic_shield_check), contentDescription = null, Modifier.size(18.dp))
                 Spacer(Modifier.width(9.dp))
                 Text("Your records stay private and secure.", color = secondaryText, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            }
             }
         }
     }
