@@ -34,18 +34,11 @@ GitHub Actions builds the debug APK on pushes to `main` or `master`, pull reques
 
 ## Update-safe APK signing
 
-The Android application ID is fixed as `com.example.hospitalpatient`. Keep this value unchanged for all future builds. The app version code must increase for every published APK.
+The Android application ID is fixed as `com.example.hospitalpatient`. Keep this value unchanged for all future builds, and increase `versionCode` for every published APK.
 
-GitHub Actions signs every distributable debug APK with the same persistent keystore. Configure these four GitHub repository Actions secrets:
+The debug build uses the same committed `debug.keystore` as the Expense Tracker repository, with the same standard Android debug-key credentials. This makes the signing certificate stable across GitHub Actions runners without requiring repository secrets. Do not replace or regenerate `app/signing/debug.keystore`; every future debug APK must use this exact key.
 
-- `HOSPITAL_KEYSTORE_BASE64`: Base64-encoded contents of the persistent `hospital-patient.jks` keystore.
-- `HOSPITAL_KEYSTORE_PASSWORD`: keystore password.
-- `HOSPITAL_KEY_ALIAS`: key alias inside the keystore.
-- `HOSPITAL_KEY_PASSWORD`: key password.
-
-The workflow now fails instead of silently producing an APK with a temporary signing certificate when any secret is missing. Do not regenerate or replace this keystore after distributing an APK; all future updates must use the exact same signing key.
-
-If an older APK was installed using a different or runner-generated debug certificate, Android cannot update it in place. That older installation must be removed once before installing the first APK signed with the persistent key. After that one-time migration, subsequent APKs signed with this keystore install as normal updates and retain app data.
+If an older Hospital APK was installed with a different runner-generated debug key, Android requires a one-time uninstall before installing the first APK signed with this persistent key. After that migration, future APKs signed with this key install as normal updates and retain app data.
 
 ## Future FastAPI backend
 
