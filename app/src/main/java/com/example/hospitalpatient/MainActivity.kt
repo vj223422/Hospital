@@ -493,7 +493,7 @@ private fun DoctorSearchField(value: String, compact: Boolean, onValueChange: (S
 @Composable
 private fun DoctorListCard(doctor: Doctor, compact: Boolean, onClick: () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = if (compact) 140.dp else 152.dp)
+        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = if (compact) 148.dp else 156.dp)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -553,7 +553,7 @@ private fun DoctorAvatar(name: String, size: androidx.compose.ui.unit.Dp) {
 @Composable
 private fun DoctorSkeletonCard(compact: Boolean) {
     Card(
-        Modifier.fillMaxWidth().height(if (compact) 140.dp else 152.dp),
+        Modifier.fillMaxWidth().height(if (compact) 148.dp else 156.dp),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
