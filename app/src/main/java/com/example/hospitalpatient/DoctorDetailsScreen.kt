@@ -2,6 +2,7 @@ package com.example.hospitalpatient
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -49,7 +50,7 @@ fun DoctorDetailsScreen(doctor: Doctor, onBack: () -> Unit) {
             ) {
                 Box(
                     Modifier.size(50.dp).clip(RoundedCornerShape(17.dp)).background(DetailAqua)
-                        .clickableNoRipple(onClick = onBack),
+                        .clickable(onClick = onBack),
                     contentAlignment = Alignment.Center
                 ) {
                     Text("‹", color = DetailTeal, fontSize = 34.sp, fontWeight = FontWeight.Medium)
@@ -164,6 +165,4 @@ private fun DetailDoctorAvatar(name: String, size: androidx.compose.ui.unit.Dp) 
         Text(initials, color = DetailTeal, fontSize = (size.value * 0.24f).sp, fontWeight = FontWeight.Bold)
     }
 }
-
-private fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier =
-    this.then(androidx.compose.foundation.clickable(onClick = onClick))
+\n
