@@ -139,23 +139,7 @@ private fun DoctorIdentity(
             fontWeight = FontWeight.Medium,
             textAlign = if (centered) androidx.compose.ui.text.style.TextAlign.Center else androidx.compose.ui.text.style.TextAlign.Start
         )
-        if (doctor.availability.isNotBlank()) {
-            Row(
-                Modifier.clip(RoundedCornerShape(18.dp)).background(Color(0xFFEAF8F1))
-                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(7.dp)
-            ) {
-                Box(Modifier.size(8.dp).background(DetailGreen, CircleShape))
-                Text(
-                    doctor.availability,
-                    color = DetailGreen,
-                    fontSize = 13.sp,
-                    lineHeight = 17.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
-        }
+
     }
 }
 
